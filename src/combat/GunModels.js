@@ -34,8 +34,9 @@ export function makeGun(canvas) {
   try {
     const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(340, 340, false);
+    renderer.outputEncoding = T.sRGBEncoding; // the pack's colours are linear and look black without this
     const scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, 0.1, 20), rig = new T.Group();
-    const steel = new T.MeshStandardMaterial({ color: 0x565b62, metalness: 0.65, roughness: 0.32 });
+    const steel = new T.MeshStandardMaterial({ color: 0x2a2e33, metalness: 0.65, roughness: 0.32 });
     const tips = LENGTH.map((len, i) => REAR[i] + len);
     // plain stand-in: body and grip
     const guns = tips.map((tip, i) => {
