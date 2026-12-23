@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NEXTAG</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;user-select:none;touch-action:manipulation}
+body{background:#000;color:#eaf8ff;font:500 16px 'Chakra Petch',sans-serif;overflow:hidden;height:100dvh}
+[hidden]{display:none!important}
+video,#fx,#flash{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#flash{pointer-events:none}#flash.on{background:#19d3ff44}
+#menu,#paused{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:24px 24px calc(40px + env(safe-area-inset-bottom));background:#000c;z-index:3}
+h1{font-size:clamp(56px,19vw,110px);line-height:.9;color:#19d3ff;text-shadow:4px 0 #ff2d55}
+button{font:700 18px 'Chakra Petch',sans-serif;color:#eaf8ff;background:#07131ccc;border:2px solid #19d3ff;border-radius:6px;padding:14px}
+.top{position:fixed;top:env(safe-area-inset-top);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px;gap:8px;text-shadow:0 1px 4px #000}
+.bottom{position:fixed;bottom:env(safe-area-inset-bottom);left:0;right:0;display:grid;grid-template-columns:1fr 110px;gap:10px;padding:12px}
+.side{display:grid;gap:8px;align-content:end}
+#fire{height:110px;border-radius:50%;border-color:#ff2d55;box-shadow:0 0 22px #ff2d55}
+#cross{position:fixed;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid #19d3ff;border-radius:50%;box-shadow:0 0 8px #19d3ff}
+#gun{position:fixed;right:-20px;bottom:130px;width:260px;height:260px;pointer-events:none}
+</style></head><body>
+<video id="cam" playsinline muted></video><canvas id="fx"></canvas><div id="flash"></div>
+<div id="menu"><h1>NEXTAG</h1><p>Reality is your battlefield.</p>
+<button id="marker">Marker AR</button><button id="practice">Practice without marker</button>
+<a href="marker.html" target="_blank" style="color:#19d3ff">Get the printable marker</a>
+<small>The camera is used only on this phone. No video is uploaded or saved. Play in a clear space.</small><p id="err" role="alert"></p></div>
+<div id="hud" hidden><div id="cross"></div><canvas id="gun"></canvas>
+<div class="top"><div><div id="score"></div><small id="status"></small></div><div><button id="mute">Mute</button> <button id="pause">Pause</button></div></div>
+<div class="bottom"><div class="side"><div><span id="name"></span>: <span id="ammo"></span></div><button id="swap">Switch weapon</button><button id="reload">Reload</button></div><button id="fire">Fire</button></div></div>
+<div id="paused" hidden><button id="resume">Resume</button><button id="quit">Quit to menu</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-aruco2@2.0.0/src/cv.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-aruco2@2.0.0/src/aruco.js"></script>
+<script type="module" src="src/core/Game.js"></script>
+</body></html>
